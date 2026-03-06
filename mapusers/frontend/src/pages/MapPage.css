@@ -1,0 +1,399 @@
+/* ─── Map Page ────────────────────────────────────────────────────────────── */
+
+.map-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ─── Header ──────────────────────────────────────────────────────────────── */
+.map-header {
+  height: 60px;
+  background: rgba(8, 12, 20, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 12px;
+  z-index: 1000;
+  flex-shrink: 0;
+}
+
+.map-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.map-header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.map-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Menu button */
+.map-menu-btn {
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.map-menu-btn:hover {
+  border-color: var(--border-active);
+  color: var(--text-primary);
+}
+
+.menu-badge {
+  background: var(--accent);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Brand */
+.map-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+/* Placing hint */
+.placing-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--accent-light);
+  padding: 6px 14px;
+  background: var(--accent-glow);
+  border: 1px solid var(--border-active);
+  border-radius: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.placing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* Small buttons */
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
+.btn-xs {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  margin-top: 8px;
+}
+
+.loading-spinner-sm {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Avatar button */
+.map-avatar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border-active);
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-avatar-btn:hover {
+  border-color: var(--accent-light);
+  transform: scale(1.08);
+}
+
+.map-avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Map Container ───────────────────────────────────────────────────────── */
+.map-container-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-leaflet {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.map-placing {
+  cursor: crosshair !important;
+}
+
+/* ─── Custom Markers ──────────────────────────────────────────────────────── */
+.marker-wrapper {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+
+.marker-avatar,
+.marker-initial {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid #10b981;
+  position: absolute;
+  top: 0;
+  left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: white;
+  overflow: hidden;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.marker-me .marker-avatar,
+.marker-me .marker-initial {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.5);
+}
+
+.marker-pulse {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  animation: pulse-ring 2s ease infinite;
+}
+
+/* ─── Popup content ───────────────────────────────────────────────────────── */
+.popup-content {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  min-width: 220px;
+}
+
+.popup-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--border-active);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: white;
+  overflow: hidden;
+}
+
+.popup-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.popup-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.popup-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.popup-me-badge {
+  background: var(--accent);
+  color: white;
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.popup-email {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popup-phone {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.popup-coords {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: monospace;
+  margin-bottom: 4px;
+}
+
+.popup-address {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.popup-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ─── Floating Controls ───────────────────────────────────────────────────── */
+.map-controls {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 900;
+}
+
+.map-control-btn {
+  width: 40px;
+  height: 40px;
+  background: rgba(13, 20, 36, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-control-btn:hover {
+  border-color: var(--border-active);
+  background: var(--bg-card);
+  transform: scale(1.05);
+}
+
+/* ─── Legend ──────────────────────────────────────────────────────────────── */
+.map-legend {
+  position: absolute;
+  bottom: 80px;
+  left: 16px;
+  background: rgba(13, 20, 36, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 900;
+  backdrop-filter: blur(10px);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid;
+}
+
+.legend-dot-me { background: rgba(59,130,246,0.3); border-color: #3b82f6; }
+.legend-dot-other { background: rgba(16,185,129,0.3); border-color: #10b981; }
+
+.legend-count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+  margin-top: 2px;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .map-brand span:last-child { display: none; }
+  .btn-sm span { display: none; }
+  .map-legend { display: none; }
+  .placing-hint { font-size: 0.75rem; padding: 5px 10px; }
+}

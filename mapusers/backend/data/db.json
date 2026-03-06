@@ -1,0 +1,23 @@
+{
+  "users": [
+    {
+      "id": "23f139b2-1283-41ee-a554-3849c2a04529",
+      "nome": "AT 306 - VANSAN",
+      "email": "jv.vansan@gmail.com",
+      "senha_hash": "$2a$12$YOeAsySzUkrFtV3jeiNPjOv7cWe4TcMvVfoDrpsndtjj6Wr2IZrH6",
+      "telefone": "44999640402",
+      "avatar": null,
+      "created_at": "2026-03-06T01:16:43.057Z"
+    }
+  ],
+  "locations": [
+    {
+      "id": "18c52572-c839-47c5-ae0f-2278152a61d9",
+      "user_id": "23f139b2-1283-41ee-a554-3849c2a04529",
+      "latitude": -23.440418148239107,
+      "longitude": -51.93604916124247,
+      "endereco": "Rua Martin Afonso, Jardim Cerro Azul, Maringá, Paraná",
+      "data_atualizacao": "2026-03-06T01:16:51.129Z"
+    }
+  ]
+}
